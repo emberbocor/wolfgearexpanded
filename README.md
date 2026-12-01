@@ -12,6 +12,7 @@ Available for NeoForge, Forge and Fabric.
 - **Netherite keeps wolves safe from fire.** A wolf in netherite wolf armor takes no damage from fire or lava.
 - **Take armor off by hand.** Sneak and right-click your wolf with an empty hand to take its armor straight into your hand.
 - **Enchanted wolf armor.** Every wolf armor, armadillo included, can be enchanted at the enchanting table and the anvil with eleven armor enchantments, and they work for the wolf that wears it. Enchanted armor shines on the wolf.
+- **A sword in the mouth.** Give your wolf a sword: it carries it in its mouth, bites harder, and uses the sword's enchantments, including Looting and Sweeping Edge.
 
 ## How it works
 
@@ -62,6 +63,20 @@ Every wolf armor (armadillo, copper, chainmail, iron, gold, diamond and netherit
 - **Glint.** Enchanted wolf armor shows the enchantment glint on the wolf, on every tier and on dyed armadillo armor, over the cracks too. Armor without enchantments looks as before.
 - **Carried over.** Enchantments stay on the armor when it is taken off, put back on, upgraded to netherite or dropped by a wolf that dies.
 
+## Sword
+
+- **Giving a sword.** Right-click your tamed adult wolf with a sword. Only the owner can do this. The wolf holds the sword in its mouth, with or without armor. A wolf that already holds a sword does not take another one; take the first one off first. Any item in the `minecraft:swords` tag counts as a sword, including swords from other mods. In creative mode, the sword stays in your hand, as with wolf armor.
+- **Damage.** The sword's attack damage is added in full to the wolf's bite, as for a zombie holding a sword: a tamed wolf bites for 4, or 10 with a diamond sword.
+- **Durability.** Every bite with the sword costs it durability, as when a player hits with it, and Unbreaking works. When the sword breaks, it makes the usual breaking sound and particles, and the wolf goes back to biting without it.
+- **Enchantments.** The sword's enchantments work for the wolf's bite as for a player: Sharpness, Smite, Bane of Arthropods, Fire Aspect, Knockback and the others.
+  - **Looting:** mobs killed by the wolf drop more loot.
+  - **Sweeping Edge:** the wolf's bite also sweeps the mobs around its target, with the damage, area, knockback, particles and sound of a player's sweep at that level. A sword without Sweeping Edge never sweeps. The sweep never hits players (the owner included), tamed animals of anyone, villagers, wandering traders or armor stands.
+  - **Mending** does nothing, because wolves do not collect experience.
+- **Look.** The sword shows in the wolf's mouth and follows its head when it looks around, sits or tilts its head. Enchanted swords shine.
+- **Taking it off.** Sneaking and right-clicking with an empty hand, and shears, work as for armor. When the wolf holds a sword and wears armor, the sword comes off first and the armor on the next try. With an empty hand, the sword goes straight into your hand; with shears, it drops to the ground.
+- **Dropped on death.** A wolf that dies always drops its sword, undamaged.
+- **No picking up.** Wolves still never pick up items from the ground, swords included. A wolf only gets a sword from its owner.
+
 ## Requirements
 
 | | NeoForge | Forge | Fabric |
@@ -81,7 +96,7 @@ In singleplayer, install it in your own game.
 
 ## Removing the mod
 
-The world opens normally, but the new wolf armor items are gone: from inventories, containers and the wolves that wore them. Wolves keep the vanilla armadillo wolf armor. Its enchantments stay on it, but the feet and head enchantments stop working, the damage it absorbs is no longer reduced, and it shows no glint on the wolf.
+The world opens normally, but the new wolf armor items are gone: from inventories, containers and the wolves that wore them. Wolves keep the vanilla armadillo wolf armor. Its enchantments stay on it, but the feet and head enchantments stop working, the damage it absorbs is no longer reduced, and it shows no glint on the wolf. Wolves keep a sword they hold, still bite harder with it and drop it when they die, but it no longer loses durability or sweeps, it is not visible, and it can no longer be taken off.
 
 ## Compatibility
 
@@ -92,6 +107,8 @@ The world opens normally, but the new wolf armor items are gone: from inventorie
   - a datapack can add or remove enchantments for wolf armor by changing `wolfgearexpanded:wolf_armor`; enchantments from other mods only go on wolf armor when they are added to that tag;
   - the wolf armors are added to the item tag `minecraft:enchantable/armor` (through `wolfgearexpanded:wolf_armor`), which gives Unbreaking its armor rate; mods that treat that tag as "armor" also see wolf armor.
 - **Feet and head enchantments.** An enchantment that only works in the feet or head slot (Depth Strider, Frost Walker, Soul Speed, Respiration and others) also works from the body armor slot of any mob. In survival, only wolf armor can carry them in that slot.
+- **Swords from other mods** work when they are in the `minecraft:swords` item tag. Their attack damage and enchantments work for the wolf; they lose durability per bite only if they do so when a player hits with them.
+- **Modded shears** take the sword off when they are shears items; other tools that act as shears only take armor off, as before.
 - **Mods that change the enchanting table or the anvil** work with wolf armor as long as they keep the vanilla checks for which enchantments an item supports.
 
 ## Building from source

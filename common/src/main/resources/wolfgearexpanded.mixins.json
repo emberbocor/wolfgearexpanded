@@ -7,10 +7,13 @@
     "AnimalArmorItemMixin",
     "EnchantmentMixin",
     "HolderReferenceMixin",
+    "MobMixin",
     "WolfMixin"
   ],
   "client": [
-    "client.WolfArmorLayerMixin"
+    "client.WolfArmorLayerMixin",
+    "client.WolfModelAccessor",
+    "client.WolfRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
