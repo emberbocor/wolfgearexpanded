@@ -29,7 +29,7 @@ public enum WolfGear {
     BODY_ARMOR {
         @Override
         boolean canTakeOff(Wolf wolf, Player player) {
-            // Same rule as vanilla shears (Entity#attemptToShearEquipment).
+            // Same rule as vanilla shears (Mob#attemptToShearEquipment).
             ItemStack armor = wolf.getBodyArmorItem();
             Equippable equippable = armor.get(DataComponents.EQUIPPABLE);
             return equippable != null && equippable.canBeSheared()
@@ -43,7 +43,7 @@ public enum WolfGear {
             if (equippable != null) {
                 wolf.playSound(equippable.shearingSound().value());
             }
-            wolf.setBodyArmorItem(ItemStack.EMPTY);
+            wolf.setItemSlot(EquipmentSlot.BODY, ItemStack.EMPTY);
             return armor;
         }
     };

@@ -40,7 +40,7 @@ public final class WolfGearInteractions {
     }
 
     /**
-     * Vanilla shears (Entity#attemptToShearEquipment, owner only, not sneaking) would take the armor; the sword comes
+     * Vanilla shears (Mob#attemptToShearEquipment, owner only, not sneaking) would take the armor; the sword comes
      * off first and drops like sheared armor. Decided on both sides like the vanilla shears, so the client does not
      * predict the armor coming off. False leaves the shears to vanilla.
      */

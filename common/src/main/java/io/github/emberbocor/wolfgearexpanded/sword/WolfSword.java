@@ -20,7 +20,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 
 /**
- * The sword a tame wolf holds in its main hand. Vanilla 1.21.11 Mob#doHurtTarget already adds its attack damage,
+ * The sword a tame wolf holds in its main hand. Vanilla Mob#doHurtTarget already adds its attack damage,
  * enchantment damage, knockback and post attack effects (Fire Aspect) and calls ItemStack#hurtEnemy; this adds the
  * Sweeping Edge sweep and the durability cost (ItemStack#postHurtEnemy) of Player#attack.
  */
@@ -56,13 +56,13 @@ public final class WolfSword {
         }
         level.playSound(null, wolf.getX(), wolf.getY(), wolf.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, wolf.getSoundSource(), 1.0F, 1.0F);
         float sweepDamage = 1.0F + ratio * (float) wolf.getAttributeValue(Attributes.ATTACK_DAMAGE);
-        DamageSource source = weapon.getDamageSource(wolf, () -> wolf.damageSources().mobAttack(wolf));
+        DamageSource source = weapon.getDamageSource(wolf);
         float yaw = wolf.getYRot() * Mth.DEG_TO_RAD;
         for (LivingEntity other : level.getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(1.0, 0.25, 1.0))) {
             if (other != wolf && other != target && !wolf.isAlliedTo(other) && wolf.distanceToSqr(other) < 9.0 && canBeSwept(other)) {
                 float damage = EnchantmentHelper.modifyDamage(level, weapon, other, source, sweepDamage);
                 if (other.hurtServer(level, source, damage)) {
-                    other.knockback(0.4F, Mth.sin(yaw), -Mth.cos(yaw));
+                    other.knockback(0.4F, Mth.sin(yaw), -Mth.cos(yaw), source, damage);
                     EnchantmentHelper.doPostAttackEffects(level, other, source);
                 }
             }
