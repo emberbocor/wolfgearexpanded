@@ -72,7 +72,7 @@ Every wolf armor (armadillo, copper, chainmail, iron, gold, diamond and netherit
   - **Looting:** mobs killed by the wolf drop more loot.
   - **Sweeping Edge:** the wolf's bite also sweeps the mobs around its target, with the damage, area, knockback, particles and sound of a player's sweep at that level. A sword without Sweeping Edge never sweeps. The sweep never hits players (the owner included), tamed animals of anyone, villagers, wandering traders or armor stands.
   - **Mending** does nothing, because wolves do not collect experience.
-- **Look.** The sword shows in the wolf's mouth and follows its head when it looks around, sits or tilts its head. Enchanted swords shine.
+- **Look.** The wolf holds the sword by its grip, crosswise and lying flat, with the blade on the wolf's right, and the sword follows its head when it looks around, sits or tilts its head. Enchanted swords shine.
 - **Taking it off.** Sneaking and right-clicking with an empty hand, and shears, work as for armor. When the wolf holds a sword and wears armor, the sword comes off first and the armor on the next try. With an empty hand, the sword goes straight into your hand; with shears, it drops to the ground.
 - **Dropped on death.** A wolf that dies always drops its sword, undamaged.
 - **No picking up.** Wolves still never pick up items from the ground, swords included. A wolf only gets a sword from its owner.
