@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "wolfgearexpanded:item/golden_wolf_armor",
+    "layer1": "wolfgearexpanded:trims/items/wolf_armor_trim_emerald"
+  }
+}
