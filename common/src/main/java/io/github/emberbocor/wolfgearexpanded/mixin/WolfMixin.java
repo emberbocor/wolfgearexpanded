@@ -8,6 +8,7 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import io.github.emberbocor.wolfgearexpanded.armor.WolfArmors;
+import io.github.emberbocor.wolfgearexpanded.enchant.WolfArmorEnchanting;
 import io.github.emberbocor.wolfgearexpanded.gear.WolfGearInteractions;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.InteractionHand;
@@ -52,6 +53,16 @@ public abstract class WolfMixin {
         if (source.is(DamageTypeTags.IS_FIRE) && WolfArmors.protectsFromFire(this.wolfgearexpanded$self().getBodyArmorItem())) {
             cir.setReturnValue(false);
         }
+    }
+
+    /**
+     * Protection enchantments reduce damage before the armor absorbs it: the first getBodyArmorItem() call of
+     * actuallyHurt starts the branch that sends the damage to the armor's durability, skipping vanilla's reductions.
+     */
+    @ModifyVariable(method = "actuallyHurt", argsOnly = true, ordinal = 0,
+            at = @At(value = "INVOKE", ordinal = 0, target = "Lnet/minecraft/world/entity/animal/Wolf;getBodyArmorItem()Lnet/minecraft/world/item/ItemStack;"))
+    private float wolfgearexpanded$protectAbsorbedDamage(float damage, DamageSource source) {
+        return WolfArmorEnchanting.afterProtection(this.wolfgearexpanded$self(), source, damage);
     }
 
     @Unique

@@ -55,6 +55,11 @@ public final class WolfArmors {
         }
     }
 
+    /** Any wolf armor: the vanilla armadillo wolf armor or one of the tiers. */
+    public static boolean isWolfArmor(ItemStack stack) {
+        return stack.is(Items.WOLF_ARMOR) || isTierArmor(stack);
+    }
+
     public static boolean isTierArmor(ItemStack stack) {
         return stack.getItem() instanceof WolfArmorItem;
     }

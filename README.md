@@ -11,6 +11,7 @@ Available for NeoForge, Forge and Fabric.
 - **Durability by material.** Each tier absorbs as much damage as the matching player armor material allows before it breaks.
 - **Netherite keeps wolves safe from fire.** A wolf in netherite wolf armor takes no damage from fire or lava.
 - **Take armor off by hand.** Sneak and right-click your wolf with an empty hand to take its armor straight into your hand.
+- **Enchanted wolf armor.** Every wolf armor, armadillo included, can be enchanted at the enchanting table and the anvil with eleven armor enchantments, and they work for the wolf that wears it. Enchanted armor shines on the wolf.
 
 ## How it works
 
@@ -37,6 +38,30 @@ Available for NeoForge, Forge and Fabric.
   - Both ways work for the vanilla armadillo wolf armor too. Only the owner can take armor off; for other players, the wolf behaves as in vanilla.
 - **Dropped on death.** A wolf that dies drops its armor, as in vanilla.
 
+## Enchanting
+
+Every wolf armor (armadillo, copper, chainmail, iron, gold, diamond and netherite) can be enchanted. Each enchantment works for the wolf as it does for a player:
+
+| Enchantment | Effect for the wolf | Where |
+|---|---|---|
+| Protection | Less damage from most sources | Enchanting table and anvil |
+| Fire Protection | Less fire and lava damage, burns for a shorter time | Enchanting table and anvil |
+| Blast Protection | Less explosion damage and knockback | Enchanting table and anvil |
+| Projectile Protection | Less damage from projectiles | Enchanting table and anvil |
+| Feather Falling | Less fall damage | Enchanting table and anvil |
+| Depth Strider | Moves faster in water | Enchanting table and anvil |
+| Respiration | Holds its breath longer under water | Enchanting table and anvil |
+| Unbreaking | The armor loses durability more slowly, at the same rate as player armor | Enchanting table and anvil |
+| Thorns | Attackers can get hurt; costs the armor durability as in vanilla | Anvil, with an enchanted book |
+| Frost Walker | Freezes water under the wolf as it walks; magma blocks and campfires do not hurt it | Anvil, with an enchanted book |
+| Soul Speed | Faster on soul sand and soul soil; costs the armor durability as in vanilla | Anvil, with an enchanted book |
+
+- **Costs and rules.** Enchanting costs, maximum levels, the bookshelf bonus, anvil costs, the prior work penalty and conflicts are all vanilla. Each wolf armor tier has the enchantability of the matching player armor (armadillo: 10). The four protections exclude each other, and so do Depth Strider and Frost Walker. Two enchanted pieces of the same wolf armor combine in the anvil like player armor.
+- **Refused.** Every other enchantment is refused at the enchanting table and the anvil, including Mending, Curse of Binding, Curse of Vanishing, Aqua Affinity and Swift Sneak. In creative mode, the anvil accepts any enchantment, as it does for every item.
+- **Protection and the armor.** Wolf armor normally takes the whole damage into its durability. Protection, Fire Protection, Blast Protection, Projectile Protection and Feather Falling now reduce that damage first, so enchanted armor lasts longer; Unbreaking then makes each point of damage cost less durability. Damage that wolf armor does not absorb (such as drowning or magic) is reduced by the enchantments as for any mob. Netherite wolf armor still ignores fire and lava completely.
+- **Glint.** Enchanted wolf armor shows the enchantment glint on the wolf, on every tier and on dyed armadillo armor, over the cracks too. Armor without enchantments looks as before.
+- **Carried over.** Enchantments stay on the armor when it is taken off, put back on, upgraded to netherite or dropped by a wolf that dies.
+
 ## Requirements
 
 | | NeoForge | Forge | Fabric |
@@ -56,12 +81,18 @@ In singleplayer, install it in your own game.
 
 ## Removing the mod
 
-The world opens normally, but the new wolf armor items are gone: from inventories, containers and the wolves that wore them. Wolves keep the vanilla armadillo wolf armor.
+The world opens normally, but the new wolf armor items are gone: from inventories, containers and the wolves that wore them. Wolves keep the vanilla armadillo wolf armor. Its enchantments stay on it, but the feet and head enchantments stop working, the damage it absorbs is no longer reduced, and it shows no glint on the wolf.
 
 ## Compatibility
 
 - **Wolf armor from other mods:** sneaking and right-clicking with an empty hand takes off whatever armor vanilla shears would take off.
 - **Other mods that handle right-clicks on wolves:** the new behavior runs inside the vanilla wolf interaction, so a mod that cancels the right-click before it reaches the wolf also skips putting on and taking off armor.
+- **Datapacks and mods that change enchantments.** Which enchantments wolf armor accepts comes from the enchantment tag `wolfgearexpanded:wolf_armor`, not from the enchantments' own supported items, and no vanilla enchantment file is replaced. So:
+  - a datapack that changes the costs, levels or effects of one of the eleven enchantments changes it for wolf armor too;
+  - a datapack can add or remove enchantments for wolf armor by changing `wolfgearexpanded:wolf_armor`; enchantments from other mods only go on wolf armor when they are added to that tag;
+  - the wolf armors are added to the item tag `minecraft:enchantable/armor` (through `wolfgearexpanded:wolf_armor`), which gives Unbreaking its armor rate; mods that treat that tag as "armor" also see wolf armor.
+- **Feet and head enchantments.** An enchantment that only works in the feet or head slot (Depth Strider, Frost Walker, Soul Speed, Respiration and others) also works from the body armor slot of any mob. In survival, only wolf armor can carry them in that slot.
+- **Mods that change the enchanting table or the anvil** work with wolf armor as long as they keep the vanilla checks for which enchantments an item supports.
 
 ## Building from source
 

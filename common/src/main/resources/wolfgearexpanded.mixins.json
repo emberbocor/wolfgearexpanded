@@ -4,7 +4,13 @@
   "package": "io.github.emberbocor.wolfgearexpanded.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "AnimalArmorItemMixin",
+    "EnchantmentMixin",
+    "HolderReferenceMixin",
     "WolfMixin"
+  ],
+  "client": [
+    "client.WolfArmorLayerMixin"
   ],
   "injectors": {
     "defaultRequire": 1
