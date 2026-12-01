@@ -116,7 +116,7 @@ The items keep their names, so wolf armor, its enchantments and trims, and the s
 
 ## Removing the mod
 
-The world opens normally, but the new wolf armor items are gone: from inventories, containers and the wolves that wore them. Wolves keep the vanilla armadillo wolf armor. Its enchantments and its glint on the wolf stay, but the feet and head enchantments stop working and the damage it absorbs is no longer reduced. Trims on the new tiers disappear with them. Wolves keep a sword they hold, still bite harder with it, it still loses durability with each bite, and they drop it when they die, but it no longer sweeps, it is not visible, and it can no longer be taken off.
+The world opens normally, but the new wolf armor items are gone: from inventories, containers and the wolves that wore them. Wolves keep the vanilla armadillo wolf armor. Its enchantments and its glint on the wolf stay, but the feet and head enchantments stop working and the damage it absorbs is no longer reduced. Trims on the new tiers disappear with them. Wolves keep a sword they hold, still bite harder with it and drop it when they die, but it no longer loses durability or sweeps, it is not visible, and it can no longer be taken off.
 
 ## Compatibility
 

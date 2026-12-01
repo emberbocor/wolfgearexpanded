@@ -1,5 +1,6 @@
 package io.github.emberbocor.wolfgearexpanded.sword;
 
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -20,8 +21,8 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 
 /**
  * The sword a tame wolf holds in its main hand. Vanilla 1.21.11 Mob#doHurtTarget already adds its attack damage,
- * enchantment damage, knockback, post attack effects (Fire Aspect) and costs it durability (ItemStack#hurtEnemy);
- * this adds the Sweeping Edge sweep of Player#attack.
+ * enchantment damage, knockback and post attack effects (Fire Aspect) and calls ItemStack#hurtEnemy; this adds the
+ * Sweeping Edge sweep and the durability cost (ItemStack#postHurtEnemy) of Player#attack.
  */
 public final class WolfSword {
     private WolfSword() {
@@ -34,8 +35,16 @@ public final class WolfSword {
     /** Called after a successful Mob#doHurtTarget of a wolf. */
     public static void afterHit(ServerLevel level, Wolf wolf, Entity target) {
         ItemStack weapon = wolf.getMainHandItem();
-        if (isSword(weapon)) {
-            sweep(level, wolf, target, weapon);
+        if (!isSword(weapon)) {
+            return;
+        }
+        sweep(level, wolf, target, weapon);
+        // As Player#itemAttackInteraction: ItemStack#hurtEnemy (already called by Mob#doHurtTarget) is true for a weapon.
+        if (target instanceof LivingEntity living && weapon.has(DataComponents.WEAPON)) {
+            weapon.postHurtEnemy(living, wolf);
+            if (weapon.isEmpty()) {
+                wolf.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
+            }
         }
     }
 
