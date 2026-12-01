@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smithing_transform",
+  "addition": {
+    "item": "minecraft:netherite_ingot"
+  },
+  "base": {
+    "item": "wolfgearexpanded:diamond_wolf_armor"
+  },
+  "result": {
+    "count": 1,
+    "id": "wolfgearexpanded:netherite_wolf_armor"
+  },
+  "template": {
+    "item": "minecraft:netherite_upgrade_smithing_template"
+  }
+}

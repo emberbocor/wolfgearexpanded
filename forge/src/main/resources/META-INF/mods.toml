@@ -1,0 +1,29 @@
+modLoader="javafml"
+loaderVersion="${forge_loader_version_range}"
+license="${mod_license}"
+issueTrackerURL="https://github.com/emberbocor/wolfgearexpanded/issues"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="${mod_name}"
+displayURL="https://github.com/emberbocor/wolfgearexpanded"
+authors="Ember Bocor"
+description='''
+Six new tiers of wolf armor, from copper to netherite, and an easy way for owners to take wolf armor off.
+Needed on both the server and the client.
+'''
+
+[[dependencies.${mod_id}]]
+    modId="forge"
+    mandatory=true
+    versionRange="${forge_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"
