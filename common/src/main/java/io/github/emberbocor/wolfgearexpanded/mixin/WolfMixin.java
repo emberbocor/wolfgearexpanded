@@ -10,21 +10,22 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import io.github.emberbocor.wolfgearexpanded.armor.WolfArmors;
 import io.github.emberbocor.wolfgearexpanded.enchant.WolfArmorEnchanting;
 import io.github.emberbocor.wolfgearexpanded.gear.WolfGearInteractions;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.animal.Wolf;
+import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 @Mixin(Wolf.class)
 public abstract class WolfMixin {
-    /** Vanilla only counts Items.WOLF_ARMOR: rendering, damage absorption and shears all ask this. */
-    @Inject(method = "hasArmor", at = @At("HEAD"), cancellable = true)
-    private void wolfgearexpanded$hasArmor(CallbackInfoReturnable<Boolean> cir) {
+    /** Vanilla only lets Items.WOLF_ARMOR absorb damage into its durability. */
+    @Inject(method = "canArmorAbsorb", at = @At("HEAD"), cancellable = true)
+    private void wolfgearexpanded$canArmorAbsorb(DamageSource source, CallbackInfoReturnable<Boolean> cir) {
         if (WolfArmors.isTierArmor(this.wolfgearexpanded$self().getBodyArmorItem())) {
-            cir.setReturnValue(true);
+            cir.setReturnValue(!source.is(DamageTypeTags.BYPASSES_WOLF_ARMOR));
         }
     }
 
@@ -36,33 +37,33 @@ public abstract class WolfMixin {
         }
     }
 
-    /** Armadillo scutes only repair the armadillo armor: the scute check sees no item while a tier is worn. */
+    /**
+     * Vanilla repairs any worn wolf armor with its repair item on a sitting wolf; the tiers are repaired in the anvil
+     * only, so the repair check sees no item while a tier is worn (the click goes on as vanilla: sit toggle).
+     */
     @ModifyVariable(method = "mobInteract", ordinal = 0,
-            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ArmorMaterial;repairIngredient()Ljava/util/function/Supplier;"))
-    private ItemStack wolfgearexpanded$scuteRepair(ItemStack stack) {
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;isDamaged()Z"))
+    private ItemStack wolfgearexpanded$noRightClickRepair(ItemStack stack) {
         return WolfArmors.isTierArmor(this.wolfgearexpanded$self().getBodyArmorItem()) ? ItemStack.EMPTY : stack;
     }
 
-    /**
-     * Like Fire Resistance: vanilla has already made the wolf stand up, and the damage is refused before
-     * it can reach the armor.
-     */
-    @Inject(method = "hurt", cancellable = true, at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/world/entity/TamableAnimal;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z"))
-    private void wolfgearexpanded$hurt(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
+    /** Like Fire Resistance: vanilla has already made the wolf stand up, the damage is refused before the armor. */
+    @Inject(method = "hurtServer", cancellable = true, at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/world/entity/TamableAnimal;hurtServer(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)Z"))
+    private void wolfgearexpanded$hurtServer(ServerLevel level, DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
         if (source.is(DamageTypeTags.IS_FIRE) && WolfArmors.protectsFromFire(this.wolfgearexpanded$self().getBodyArmorItem())) {
             cir.setReturnValue(false);
         }
     }
 
     /**
-     * Resistance and protection enchantments reduce damage before the armor absorbs it: the first getBodyArmorItem() call of
-     * actuallyHurt starts the branch that sends the damage to the armor's durability, skipping vanilla's reductions.
+     * Resistance and protection enchantments reduce damage before the armor absorbs it: the first getBodyArmorItem()
+     * call of actuallyHurt starts the branch that sends the damage to the armor's durability, skipping vanilla's reductions.
      */
     @ModifyVariable(method = "actuallyHurt", argsOnly = true, ordinal = 0,
-            at = @At(value = "INVOKE", ordinal = 0, target = "Lnet/minecraft/world/entity/animal/Wolf;getBodyArmorItem()Lnet/minecraft/world/item/ItemStack;"))
-    private float wolfgearexpanded$protectAbsorbedDamage(float damage, DamageSource source) {
-        return WolfArmorEnchanting.afterProtection(this.wolfgearexpanded$self(), source, damage);
+            at = @At(value = "INVOKE", ordinal = 0, target = "Lnet/minecraft/world/entity/animal/wolf/Wolf;getBodyArmorItem()Lnet/minecraft/world/item/ItemStack;"))
+    private float wolfgearexpanded$protectAbsorbedDamage(float damage, ServerLevel level, DamageSource source) {
+        return WolfArmorEnchanting.afterProtection(this.wolfgearexpanded$self(), level, source, damage);
     }
 
     @Unique

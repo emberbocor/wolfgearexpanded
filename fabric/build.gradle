@@ -28,11 +28,16 @@ dependencies {
 loom {
     runs {
         client {
-            runDir project.relativePath(rootProject.file("runs/${minecraft_version}/fabric-client"))
+            client()
+            configName = 'Fabric Client'
+            ideConfigGenerated(true)
+            runDir('../runs/1.21.11/fabric-client')
         }
         server {
-            runDir project.relativePath(rootProject.file("runs/${minecraft_version}/fabric-server"))
-            programArg '--nogui'
+            server()
+            configName = 'Fabric Server'
+            ideConfigGenerated(true)
+            runDir('../runs/1.21.11/fabric-server')
         }
     }
 }

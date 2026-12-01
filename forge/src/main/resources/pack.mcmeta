@@ -1,10 +1,18 @@
 {
   "pack": {
-    "description": "Wolf Gear Expanded resources",
-    "pack_format": 34,
-    "supported_formats": {
-      "min_inclusive": 34,
-      "max_inclusive": 48
-    }
+    "description": "Wolf Gear Expanded resources and data",
+    "min_format": [
+      64,
+      0
+    ],
+    "max_format": [
+      94,
+      1
+    ],
+    "pack_format": 94,
+    "supported_formats": [
+      64,
+      94
+    ]
   }
 }

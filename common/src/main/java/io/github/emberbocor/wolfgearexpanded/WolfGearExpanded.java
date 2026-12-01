@@ -1,6 +1,6 @@
 package io.github.emberbocor.wolfgearexpanded;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public final class WolfGearExpanded {
     public static final String MODID = "wolfgearexpanded";
@@ -8,7 +8,7 @@ public final class WolfGearExpanded {
     private WolfGearExpanded() {
     }
 
-    public static ResourceLocation id(String path) {
-        return ResourceLocation.fromNamespaceAndPath(MODID, path);
+    public static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(MODID, path);
     }
 }

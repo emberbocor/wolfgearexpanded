@@ -18,8 +18,7 @@ public final class WolfGearExpandedNeoForge {
     }
 
     private static void register(RegisterEvent event) {
-        event.register(Registries.ARMOR_MATERIAL, helper -> WolfArmors.registerArmorMaterials(helper::register));
-        event.register(Registries.ITEM, helper -> WolfArmors.registerItems(WolfArmors.registrationLookup(), helper::register));
+        event.register(Registries.ITEM, helper -> WolfArmors.registerItems(helper::register));
     }
 
     private static void buildCreativeContents(BuildCreativeModeTabContentsEvent event) {

@@ -11,17 +11,17 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.animal.Wolf;
+import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.decoration.ArmorStand;
-import net.minecraft.world.entity.npc.AbstractVillager;
+import net.minecraft.world.entity.npc.villager.AbstractVillager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 
 /**
- * The sword a tame wolf holds in its main hand. Vanilla Mob#doHurtTarget already adds its attack damage, enchantment
- * damage, knockback and post attack effects (Fire Aspect); this adds what Player#attack does on top: the Sweeping Edge
- * sweep and the weapon's durability.
+ * The sword a tame wolf holds in its main hand. Vanilla 1.21.11 Mob#doHurtTarget already adds its attack damage,
+ * enchantment damage, knockback, post attack effects (Fire Aspect) and costs it durability (ItemStack#hurtEnemy);
+ * this adds the Sweeping Edge sweep of Player#attack.
  */
 public final class WolfSword {
     private WolfSword() {
@@ -32,38 +32,32 @@ public final class WolfSword {
     }
 
     /** Called after a successful Mob#doHurtTarget of a wolf. */
-    public static void afterHit(Wolf wolf, Entity target) {
+    public static void afterHit(ServerLevel level, Wolf wolf, Entity target) {
         ItemStack weapon = wolf.getMainHandItem();
-        if (!(wolf.level() instanceof ServerLevel level) || !isSword(weapon)) {
-            return;
-        }
-        sweep(level, wolf, target, weapon);
-        if (target instanceof LivingEntity living && weapon.getItem().hurtEnemy(weapon, living, wolf)) {
-            weapon.getItem().postHurtEnemy(weapon, living, wolf);
-            if (weapon.isEmpty()) {
-                wolf.setItemSlot(EquipmentSlot.MAINHAND, ItemStack.EMPTY);
-            }
+        if (isSword(weapon)) {
+            sweep(level, wolf, target, weapon);
         }
     }
 
-    /** As the sword sweep of Player#attack, at full attack strength, only with a sweeping damage ratio from the sword. */
+    /** As Player#doSweepAttack, at full attack strength, only with a sweeping damage ratio from the sword. */
     private static void sweep(ServerLevel level, Wolf wolf, Entity target, ItemStack weapon) {
         float ratio = sweepingDamageRatio(weapon);
         if (ratio <= 0.0F) {
             return;
         }
+        level.playSound(null, wolf.getX(), wolf.getY(), wolf.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, wolf.getSoundSource(), 1.0F, 1.0F);
         float sweepDamage = 1.0F + ratio * (float) wolf.getAttributeValue(Attributes.ATTACK_DAMAGE);
-        DamageSource source = wolf.damageSources().mobAttack(wolf);
+        DamageSource source = weapon.getDamageSource(wolf, () -> wolf.damageSources().mobAttack(wolf));
         float yaw = wolf.getYRot() * Mth.DEG_TO_RAD;
         for (LivingEntity other : level.getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(1.0, 0.25, 1.0))) {
             if (other != wolf && other != target && !wolf.isAlliedTo(other) && wolf.distanceToSqr(other) < 9.0 && canBeSwept(other)) {
                 float damage = EnchantmentHelper.modifyDamage(level, weapon, other, source, sweepDamage);
-                other.knockback(0.4F, Mth.sin(yaw), -Mth.cos(yaw));
-                other.hurt(source, damage);
-                EnchantmentHelper.doPostAttackEffects(level, other, source);
+                if (other.hurtServer(level, source, damage)) {
+                    other.knockback(0.4F, Mth.sin(yaw), -Mth.cos(yaw));
+                    EnchantmentHelper.doPostAttackEffects(level, other, source);
+                }
             }
         }
-        level.playSound(null, wolf.getX(), wolf.getY(), wolf.getZ(), SoundEvents.PLAYER_ATTACK_SWEEP, wolf.getSoundSource(), 1.0F, 1.0F);
         double dx = -Mth.sin(yaw);
         double dz = Mth.cos(yaw);
         level.sendParticles(ParticleTypes.SWEEP_ATTACK, wolf.getX() + dx, wolf.getY(0.5), wolf.getZ() + dz, 0, dx, 0.0, dz, 0.0);
@@ -71,7 +65,7 @@ public final class WolfSword {
 
     /** Never swept: players, tamed animals of anyone, villagers and armor stands. */
     private static boolean canBeSwept(LivingEntity entity) {
-        return !(entity instanceof Player) && !(entity instanceof OwnableEntity ownable && ownable.getOwnerUUID() != null)
+        return !(entity instanceof Player) && !(entity instanceof OwnableEntity ownable && ownable.getOwnerReference() != null)
                 && !(entity instanceof AbstractVillager) && !(entity instanceof ArmorStand);
     }
 

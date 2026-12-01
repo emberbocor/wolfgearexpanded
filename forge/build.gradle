@@ -5,6 +5,20 @@ plugins {
 
 minecraft {
     mappings channel: 'official', version: minecraft_version
+    runs {
+        configureEach {
+            args "--mixin.config=${mod_id}.mixins.json"
+            systemProperty 'forge.logging.markers', 'REGISTRIES'
+            systemProperty 'forge.logging.console.level', 'debug'
+        }
+        register('client') {
+            workingDir = rootProject.layout.projectDirectory.dir('runs/1.21.11/forge-client')
+        }
+        register('server') {
+            workingDir = rootProject.layout.projectDirectory.dir('runs/1.21.11/forge-server')
+            args '--nogui'
+        }
+    }
 }
 
 repositories {
@@ -14,18 +28,7 @@ repositories {
 }
 
 dependencies {
-    implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}") {
-        runs {
-            client {
-                workingDir = rootProject.layout.projectDirectory.dir("runs/${minecraft_version}/forge-client")
-                args "--mixin.config=${mod_id}.mixins.json"
-            }
-            server {
-                workingDir = rootProject.layout.projectDirectory.dir("runs/${minecraft_version}/forge-server")
-                args '--nogui', "--mixin.config=${mod_id}.mixins.json"
-            }
-        }
-    }
+    implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}")
 }
 
 tasks.named('jar', Jar) {

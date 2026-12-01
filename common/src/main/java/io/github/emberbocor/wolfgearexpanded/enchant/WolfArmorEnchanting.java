@@ -45,11 +45,11 @@ public final class WolfArmorEnchanting {
      * damage that wolf armor absorbs, which vanilla sends to the armor's durability without any reduction. A copy,
      * because NeoForge's version also writes to its damage container.
      */
-    public static float afterProtection(LivingEntity wearer, DamageSource source, float damage) {
+    public static float afterProtection(LivingEntity wearer, ServerLevel level, DamageSource source, float damage) {
         if (source.is(DamageTypeTags.BYPASSES_EFFECTS)) {
             return damage;
         }
-        MobEffectInstance resistance = wearer.getEffect(MobEffects.DAMAGE_RESISTANCE);
+        MobEffectInstance resistance = wearer.getEffect(MobEffects.RESISTANCE);
         if (resistance != null && !source.is(DamageTypeTags.BYPASSES_RESISTANCE)) {
             float before = damage;
             damage = Math.max(damage * (25 - (resistance.getAmplifier() + 1) * 5) / 25.0F, 0.0F);
@@ -61,7 +61,7 @@ public final class WolfArmorEnchanting {
         if (damage <= 0.0F) {
             return 0.0F;
         }
-        if (source.is(DamageTypeTags.BYPASSES_ENCHANTMENTS) || !(wearer.level() instanceof ServerLevel level)) {
+        if (source.is(DamageTypeTags.BYPASSES_ENCHANTMENTS)) {
             return damage;
         }
         float protection = EnchantmentHelper.getDamageProtection(level, wearer, source);

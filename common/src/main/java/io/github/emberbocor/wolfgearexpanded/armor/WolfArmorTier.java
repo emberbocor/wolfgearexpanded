@@ -1,81 +1,62 @@
 package io.github.emberbocor.wolfgearexpanded.armor;
 
 import java.util.EnumMap;
-import java.util.List;
 import java.util.Map;
-import java.util.function.Supplier;
 
 import org.jetbrains.annotations.Nullable;
 
 import io.github.emberbocor.wolfgearexpanded.WolfGearExpanded;
-import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.item.ArmorItem;
-import net.minecraft.world.item.ArmorMaterial;
-import net.minecraft.world.item.ArmorMaterials;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.item.equipment.EquipmentAsset;
+import net.minecraft.world.item.equipment.EquipmentAssets;
 
 /** The wolf armor tiers that follow the vanilla armadillo wolf armor, in creative tab order. */
 public enum WolfArmorTier {
-    COPPER("copper", "copper", 11, 4, 0.0F, 0.0F, 8, () -> Ingredient.of(Items.COPPER_INGOT)),
-    CHAINMAIL("chainmail", "chainmail", 15, 4, 0.0F, 0.0F, 12, () -> Ingredient.of(Items.IRON_INGOT)),
-    IRON("iron", "iron", 15, 5, 0.0F, 0.0F, 9, () -> Ingredient.of(Items.IRON_INGOT)),
-    GOLD("gold", "golden", 7, 7, 0.0F, 0.0F, 25, () -> Ingredient.of(Items.GOLD_INGOT)),
-    DIAMOND("diamond", "diamond", 33, 11, 2.0F, 0.0F, 10, () -> Ingredient.of(Items.DIAMOND)),
-    NETHERITE("netherite", "netherite", 37, 11, 3.0F, 0.1F, 15, () -> Ingredient.of(Items.NETHERITE_INGOT));
+    COPPER("copper", "copper", 11, 4, 0.0F, 0.0F, 8, ItemTags.REPAIRS_COPPER_ARMOR, EquipmentAssets.COPPER),
+    CHAINMAIL("chainmail", "chainmail", 15, 4, 0.0F, 0.0F, 12, ItemTags.REPAIRS_CHAIN_ARMOR, EquipmentAssets.CHAINMAIL),
+    IRON("iron", "iron", 15, 5, 0.0F, 0.0F, 9, ItemTags.REPAIRS_IRON_ARMOR, EquipmentAssets.IRON),
+    GOLD("gold", "golden", 7, 7, 0.0F, 0.0F, 25, ItemTags.REPAIRS_GOLD_ARMOR, EquipmentAssets.GOLD),
+    DIAMOND("diamond", "diamond", 33, 11, 2.0F, 0.0F, 10, ItemTags.REPAIRS_DIAMOND_ARMOR, EquipmentAssets.DIAMOND),
+    NETHERITE("netherite", "netherite", 37, 19, 3.0F, 0.1F, 15, ItemTags.REPAIRS_NETHERITE_ARMOR, EquipmentAssets.NETHERITE);
 
-    private final ResourceLocation materialId;
-    private final ResourceLocation itemId;
-    private final int durabilityFactor;
-    private final int defense;
-    private final float toughness;
-    private final float knockbackResistance;
-    private final int enchantmentValue;
-    private final Supplier<Ingredient> repairIngredient;
+    private final ResourceKey<EquipmentAsset> assetId;
+    private final Identifier itemId;
+    private final ArmorMaterial material;
+    private final ResourceKey<EquipmentAsset> trimArmorAsset;
 
-    WolfArmorTier(String materialName, String itemPrefix, int durabilityFactor, int defense, float toughness,
-            float knockbackResistance, int enchantmentValue, Supplier<Ingredient> repairIngredient) {
-        this.materialId = WolfGearExpanded.id(materialName);
+    WolfArmorTier(String assetName, String itemPrefix, int durabilityFactor, int defense, float toughness,
+            float knockbackResistance, int enchantmentValue, TagKey<Item> repairItems, ResourceKey<EquipmentAsset> trimArmorAsset) {
+        this.assetId = ResourceKey.create(EquipmentAssets.ROOT_ID, WolfGearExpanded.id(assetName));
         this.itemId = WolfGearExpanded.id(itemPrefix + "_wolf_armor");
-        this.durabilityFactor = durabilityFactor;
-        this.defense = defense;
-        this.toughness = toughness;
-        this.knockbackResistance = knockbackResistance;
-        this.enchantmentValue = enchantmentValue;
-        this.repairIngredient = repairIngredient;
+        Map<ArmorType, Integer> defenseByType = new EnumMap<>(ArmorType.class);
+        defenseByType.put(ArmorType.BODY, defense);
+        this.material = new ArmorMaterial(durabilityFactor, defenseByType, enchantmentValue, SoundEvents.ARMOR_EQUIP_WOLF, toughness,
+                knockbackResistance, repairItems, this.assetId);
+        this.trimArmorAsset = trimArmorAsset;
     }
 
-    public ResourceLocation materialId() {
-        return this.materialId;
-    }
-
-    public ResourceKey<ArmorMaterial> materialKey() {
-        return ResourceKey.create(Registries.ARMOR_MATERIAL, this.materialId);
-    }
-
-    public ResourceLocation itemId() {
+    public Identifier itemId() {
         return this.itemId;
     }
 
+    public ResourceKey<EquipmentAsset> assetId() {
+        return this.assetId;
+    }
+
     /**
-     * The vanilla player armor material whose trim palette overrides this tier uses (iron trim on iron armor is
-     * "iron_darker", and so on). Vanilla 1.21.1 has no copper armor material.
+     * The vanilla player armor equipment asset whose trim palette overrides this tier uses (iron trim on iron armor is
+     * "iron_darker", and so on); vanilla trim materials key their overrides by equipment asset.
      */
-    @Nullable
-    public Holder<ArmorMaterial> trimArmorMaterial() {
-        return switch (this) {
-            case COPPER -> null;
-            case CHAINMAIL -> ArmorMaterials.CHAIN;
-            case IRON -> ArmorMaterials.IRON;
-            case GOLD -> ArmorMaterials.GOLD;
-            case DIAMOND -> ArmorMaterials.DIAMOND;
-            case NETHERITE -> ArmorMaterials.NETHERITE;
-        };
+    public ResourceKey<EquipmentAsset> trimArmorAsset() {
+        return this.trimArmorAsset;
     }
 
     /** A wolf wearing this tier ignores all fire and lava damage. */
@@ -83,15 +64,19 @@ public enum WolfArmorTier {
         return this == NETHERITE;
     }
 
-    ArmorMaterial createMaterial() {
-        Map<ArmorItem.Type, Integer> defenseByType = new EnumMap<>(ArmorItem.Type.class);
-        defenseByType.put(ArmorItem.Type.BODY, this.defense);
-        return new ArmorMaterial(defenseByType, this.enchantmentValue, SoundEvents.ARMOR_EQUIP_WOLF, this.repairIngredient,
-                List.of(new ArmorMaterial.Layer(this.materialId)), this.toughness, this.knockbackResistance);
+    @Nullable
+    public static WolfArmorTier byAsset(ResourceKey<EquipmentAsset> assetId) {
+        for (WolfArmorTier tier : values()) {
+            if (tier.assetId.equals(assetId)) {
+                return tier;
+            }
+        }
+        return null;
     }
 
     Item.Properties itemProperties() {
-        Item.Properties properties = new Item.Properties().durability(ArmorItem.Type.BODY.getDurability(this.durabilityFactor));
+        Item.Properties properties = new Item.Properties().setId(ResourceKey.create(Registries.ITEM, this.itemId))
+                .wolfArmor(this.material).enchantable(this.material.enchantmentValue());
         return this == NETHERITE ? properties.fireResistant() : properties;
     }
 }

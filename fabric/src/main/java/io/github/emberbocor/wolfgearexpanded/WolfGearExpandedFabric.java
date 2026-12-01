@@ -10,9 +10,7 @@ import net.minecraft.world.item.CreativeModeTabs;
 public final class WolfGearExpandedFabric implements ModInitializer {
     @Override
     public void onInitialize() {
-        WolfArmors.registerArmorMaterials((id, material) -> Registry.register(BuiltInRegistries.ARMOR_MATERIAL, id, material));
-        WolfArmors.registerItems(BuiltInRegistries.ARMOR_MATERIAL::getHolderOrThrow,
-                (id, item) -> Registry.register(BuiltInRegistries.ITEM, id, item));
+        WolfArmors.registerItems((id, item) -> Registry.register(BuiltInRegistries.ITEM, id, item));
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COMBAT)
                 .register(entries -> WolfArmors.addCreativeItems((after, item) -> entries.addAfter(after, item)));
     }

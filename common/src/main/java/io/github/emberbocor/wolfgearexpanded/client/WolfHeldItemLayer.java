@@ -4,33 +4,28 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 
 import io.github.emberbocor.wolfgearexpanded.mixin.client.WolfModelAccessor;
-import net.minecraft.client.model.WolfModel;
-import net.minecraft.client.renderer.ItemInHandRenderer;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.model.animal.wolf.WolfModel;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.animal.Wolf;
-import net.minecraft.world.item.ItemDisplayContext;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.client.renderer.entity.state.WolfRenderState;
+import net.minecraft.client.renderer.item.ItemStackRenderState;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 
 /**
- * The item in a wolf's main hand, held crosswise in its mouth (rendered as FoxHeldItemLayer does). The head and real head
+ * The item in a wolf's main hand, held crosswise in its mouth (submitted as FoxHeldItemLayer does). The head and real head
  * parts carry every head pose of the wolf model (look direction, sitting, interested tilt, shaking).
  */
-public final class WolfHeldItemLayer extends RenderLayer<Wolf, WolfModel<Wolf>> {
-    private final ItemInHandRenderer itemInHandRenderer;
-
-    public WolfHeldItemLayer(RenderLayerParent<Wolf, WolfModel<Wolf>> renderer, ItemInHandRenderer itemInHandRenderer) {
+public final class WolfHeldItemLayer extends RenderLayer<WolfRenderState, WolfModel> {
+    public WolfHeldItemLayer(RenderLayerParent<WolfRenderState, WolfModel> renderer) {
         super(renderer);
-        this.itemInHandRenderer = itemInHandRenderer;
     }
 
     @Override
-    public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, Wolf wolf, float limbSwing,
-            float limbSwingAmount, float partialTick, float ageInTicks, float netHeadYaw, float headPitch) {
-        ItemStack stack = wolf.getItemBySlot(EquipmentSlot.MAINHAND);
-        if (stack.isEmpty()) {
+    public void submit(PoseStack poseStack, SubmitNodeCollector nodeCollector, int packedLight, WolfRenderState state, float yRot,
+            float xRot) {
+        ItemStackRenderState heldItem = ((WolfHeldItemState) state).wolfgearexpanded$heldItem();
+        if (heldItem.isEmpty()) {
             return;
         }
         WolfModelAccessor model = (WolfModelAccessor) this.getParentModel();
@@ -45,7 +40,7 @@ public final class WolfHeldItemLayer extends RenderLayer<Wolf, WolfModel<Wolf>> 
         poseStack.translate(-0.049F, 0.2F, -0.0995F);
         poseStack.mulPose(Axis.XP.rotationDegrees(90.0F));
         poseStack.mulPose(Axis.ZP.rotationDegrees(135.0F));
-        this.itemInHandRenderer.renderItem(wolf, stack, ItemDisplayContext.GROUND, false, poseStack, buffer, packedLight);
+        heldItem.submit(poseStack, nodeCollector, packedLight, OverlayTexture.NO_OVERLAY, state.outlineColor);
         poseStack.popPose();
     }
 }

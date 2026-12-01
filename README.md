@@ -27,7 +27,7 @@ Available for NeoForge, Forge and Fabric.
   | Iron | 240 | 5 | 0 | 0 | Iron ingot |
   | Gold | 112 | 7 | 0 | 0 | Gold ingot |
   | Diamond | 528 | 11 | 2 | 0 | Diamond |
-  | Netherite | 592 | 11 | 3 | 0.1 | Netherite ingot |
+  | Netherite | 592 | 19 | 3 | 0.1 | Netherite ingot |
 
 - **Recipes.** Copper, chainmail, iron, gold and diamond wolf armor use the same crafting pattern as the vanilla wolf armor, with copper ingots, chains, iron ingots, gold ingots or diamonds in place of armadillo scutes. Netherite wolf armor is made at the smithing table from diamond wolf armor, a netherite upgrade smithing template and a netherite ingot; enchantments, the name and the damage carry over. Each recipe unlocks in the recipe book once you pick up its material.
 - **Repairing.** Repair the new tiers in an anvil with their material, or combine two damaged pieces of the same tier, as with player armor. Feeding armadillo scutes to a sitting wolf only repairs the vanilla armadillo wolf armor.
@@ -36,7 +36,7 @@ Available for NeoForge, Forge and Fabric.
 - **Taking armor off.**
   - Sneak and right-click your wolf with an empty main hand: its armor goes straight into your hand, and the wolf does not sit down or stand up.
   - If the wolf wears no armor, sneaking and right-clicking makes it sit or stand as usual.
-  - Shears work as in vanilla and now take off every tier.
+  - Shears work as in vanilla (without sneaking) and now take off every tier.
   - Both ways work for the vanilla armadillo wolf armor too. Only the owner can take armor off; for other players, the wolf behaves as in vanilla.
 - **Dropped on death.** A wolf that dies drops its armor, as in vanilla.
 
@@ -61,7 +61,7 @@ Every wolf armor (armadillo, copper, chainmail, iron, gold, diamond and netherit
 - **Costs and rules.** Enchanting costs, maximum levels, the bookshelf bonus, anvil costs, the prior work penalty and conflicts are all vanilla. Each wolf armor tier has the enchantability of the matching player armor (armadillo: 10). The four protections exclude each other, and so do Depth Strider and Frost Walker. Two enchanted pieces of the same wolf armor combine in the anvil like player armor.
 - **Refused.** Every other enchantment is refused at the enchanting table and the anvil, including Mending, Curse of Binding, Curse of Vanishing, Aqua Affinity and Swift Sneak. In creative mode, the anvil accepts any enchantment, as it does for every item.
 - **Protection and the armor.** Wolf armor normally takes the whole damage into its durability. Protection, Fire Protection, Blast Protection, Projectile Protection and Feather Falling, and the Resistance effect, now reduce that damage first, so enchanted armor lasts longer; Unbreaking then makes each point of damage cost less durability. Damage that wolf armor does not absorb (such as drowning or magic) is reduced by the enchantments as for any mob. Netherite wolf armor still ignores fire and lava completely.
-- **Glint.** Enchanted wolf armor shows the enchantment glint on the wolf, on every tier and on dyed armadillo armor, over the cracks too. Armor without enchantments looks as before.
+- **Glint.** Enchanted wolf armor shows the enchantment glint on the wolf, on every tier and on dyed armadillo armor, as player armor does in vanilla. Armor without enchantments looks as before.
 - **Carried over.** Enchantments stay on the armor when it is taken off, put back on, upgraded to netherite or dropped by a wolf that dies.
 
 ## Armor trims
@@ -70,9 +70,9 @@ Every wolf armor (armadillo, copper, chainmail, iron, gold, diamond and netherit
 - **Smithing.** Trim wolf armor at the smithing table like player armor, with a trim template and a trim material. Templates, materials, costs and the tooltip are vanilla; templates and materials from other mods work as far as the game accepts them. The trim stays on the armor when it is taken off, put back on, upgraded to netherite or dropped by a wolf that dies.
 - **Patterns.** Every vanilla trim pattern (Sentry, Dune, Coast, Wild, Ward, Eye, Vex, Tide, Snout, Rib, Spire, Wayfinder, Shaper, Silence, Raiser, Host, Flow and Bolt) has its own wolf version, made from the chestplate, helmet, arm and boots parts of the player pattern and laid over the wolf armor's helmet, shoulders, back, sides and leg bands.
 - **Patterns from other mods.** A trim pattern without a wolf version shows a generic pattern on the wolf: lines along the edges of the armor with a small accent, in the trim material's color.
-- **Colors.** Every vanilla trim material has its vanilla color. As on player armor, a material on armor of the same kind uses its darker shade: iron on iron, gold on gold, diamond on diamond and netherite on netherite wolf armor. Copper and chainmail wolf armor have no darker shade, as in vanilla. A trim material from another mod shows on the wolf only if it provides colors for the wolf patterns; otherwise the trim is not drawn on the wolf but stays on the armor and in its tooltip.
-- **Item icon.** A trimmed wolf armor shows a trim band on its icon in the trim material's color, with the same darker shades, as player armor icons do.
-- **Glint and cracks.** The trim is drawn over the armor, the cracks of damaged armor over the trim, and the enchantment glint over everything.
+- **Colors.** Every vanilla trim material has its vanilla color. As on player armor, a material on armor of the same kind uses its darker shade: copper on copper, iron on iron, gold on gold, diamond on diamond and netherite on netherite wolf armor. Chainmail wolf armor has no darker shade, as in vanilla. A trim material from another mod shows on the wolf only if it provides colors for the wolf patterns; otherwise the trim is not drawn on the wolf but stays on the armor and in its tooltip.
+- **Item icon.** A trimmed wolf armor shows a trim band on its icon in the trim material's color, with the same darker shades, as player armor icons do. A trim material from another mod shows the plain icon, as on vanilla player armor.
+- **Glint and cracks.** As on player armor in vanilla: the enchantment glint covers the armor, the trim is drawn over it, and the cracks of damaged armor over the trim.
 
 ## Sword
 
@@ -92,12 +92,12 @@ Every wolf armor (armadillo, copper, chainmail, iron, gold, diamond and netherit
 
 | | NeoForge | Forge | Fabric |
 |---|---|---|---|
-| Minecraft | 1.21.1 | 1.21.1 | 1.21.1 |
-| Loader | NeoForge 21.1.1 or newer | Forge 52.0.0 or newer | Fabric Loader 0.15.11 or newer |
-| Other | | | Fabric API 0.102.0 or newer |
-| Jar | `wolfgearexpanded-neoforge-1.21.1-<version>.jar` | `wolfgearexpanded-forge-1.21.1-<version>.jar` | `wolfgearexpanded-fabric-1.21.1-<version>.jar` |
+| Minecraft | 1.21.11 | 1.21.11 | 1.21.11 |
+| Loader | NeoForge 21.11.42 or newer | Forge 61.0.1 or newer | Fabric Loader 0.17.3 or newer |
+| Other | | | Fabric API 0.139.5 or newer |
+| Jar | `wolfgearexpanded-neoforge-1.21.11-<version>.jar` | `wolfgearexpanded-forge-1.21.11-<version>.jar` | `wolfgearexpanded-fabric-1.21.11-<version>.jar` |
 
-On Minecraft 1.21.1, NeoForge and Forge are separate loaders that do not run each other's mods, so each has its own jar. Pick the jar that matches your loader.
+On Minecraft 1.21.11, NeoForge and Forge are separate loaders that do not run each other's mods, so each has its own jar. Pick the jar that matches your loader.
 
 ### Client and server
 
@@ -105,9 +105,18 @@ The mod adds new items, so it must be installed on both the server and every cli
 
 In singleplayer, install it in your own game.
 
+### Upgrading a world from Minecraft 1.21.1
+
+The items keep their names, so wolf armor, its enchantments and trims, and the swords wolves hold carry over when a 1.21.1 world is opened in 1.21.11 with this version of the mod. A few things differ from the 1.21.1 version, following vanilla 1.21.11:
+
+- Netherite wolf armor has 19 armor, the value of vanilla netherite body armor in 1.21.11 (it was 11).
+- The glint of enchanted wolf armor covers the armor only; the trim and the cracks are drawn over it, as on player armor.
+- A copper trim on copper wolf armor uses the darker copper shade, and the resin trim material works on wolf armor.
+- Shears do nothing while you sneak, as in vanilla 1.21.11; sneaking with an empty hand still takes gear off.
+
 ## Removing the mod
 
-The world opens normally, but the new wolf armor items are gone: from inventories, containers and the wolves that wore them. Wolves keep the vanilla armadillo wolf armor. Its enchantments stay on it, but the feet and head enchantments stop working, the damage it absorbs is no longer reduced, and it shows no glint on the wolf. Trims on the new tiers disappear with them. Wolves keep a sword they hold, still bite harder with it and drop it when they die, but it no longer loses durability or sweeps, it is not visible, and it can no longer be taken off.
+The world opens normally, but the new wolf armor items are gone: from inventories, containers and the wolves that wore them. Wolves keep the vanilla armadillo wolf armor. Its enchantments and its glint on the wolf stay, but the feet and head enchantments stop working and the damage it absorbs is no longer reduced. Trims on the new tiers disappear with them. Wolves keep a sword they hold, still bite harder with it, it still loses durability with each bite, and they drop it when they die, but it no longer sweeps, it is not visible, and it can no longer be taken off.
 
 ## Compatibility
 
@@ -118,9 +127,9 @@ The world opens normally, but the new wolf armor items are gone: from inventorie
   - a datapack can add or remove enchantments for wolf armor by changing `wolfgearexpanded:wolf_armor`; enchantments from other mods only go on wolf armor when they are added to that tag;
   - the wolf armors are added to the item tag `minecraft:enchantable/armor` (through `wolfgearexpanded:wolf_armor`), which gives Unbreaking its armor rate; mods that treat that tag as "armor" also see wolf armor.
 - **Feet and head enchantments.** An enchantment that only works in the feet or head slot (Depth Strider, Frost Walker, Soul Speed, Respiration and others) also works from the body armor slot of any mob. In survival, only wolf armor can carry them in that slot.
-- **Animal Armor Trims and other trim mods.** Only the six new tiers are added to the `minecraft:trimmable_armor` item tag; the vanilla armadillo wolf armor is left alone, so mods that trim vanilla wolf armor keep handling it. The wolf patterns are added to the vanilla armor trims atlas, and the icon trim to the vanilla blocks atlas, as extra sources, without replacing the vanilla atlas definitions.
+- **Animal Armor Trims and other trim mods.** Only the six new tiers are added to the `minecraft:trimmable_armor` item tag; the vanilla armadillo wolf armor is left alone, so mods that trim vanilla wolf armor keep handling it. The new tiers draw their trims with the wolf patterns of this mod instead of the `trims/entity/wolf_body` textures, so resource packs and mods that add those textures for vanilla wolf armor do not change the new tiers. The wolf patterns are added to the vanilla armor trims atlas, and the icon trim to the vanilla items atlas, as extra sources, without replacing the vanilla atlas definitions.
 - **Swords from other mods** work when they are in the `minecraft:swords` item tag. Their attack damage and enchantments work for the wolf; they lose durability per bite only if they do so when a player hits with them.
-- **Modded shears** take the sword off when they are shears items; other tools that act as shears only take armor off, as before.
+- **Modded shears** take the sword and the armor off wherever the loader lets them shear armor off mobs: on NeoForge and Forge, tools that can act as shears; on Fabric, only vanilla shears, as in vanilla 1.21.11.
 - **Mods that change the enchanting table or the anvil** work with wolf armor as long as they keep the vanilla checks for which enchantments an item supports.
 
 ## Building from source
