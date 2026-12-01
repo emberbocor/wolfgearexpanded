@@ -17,7 +17,7 @@ Available for NeoForge, Forge and Fabric.
 
 ## How it works
 
-- **Tiers.** All six tiers work like the vanilla wolf armor: while a wolf wears one, the damage it takes goes to the armor's durability instead of the wolf, except damage that also passes through vanilla wolf armor (such as drowning, starving or magic). When the armor runs out of durability, it breaks. Worn armor shows cracks on the wolf as it gets damaged, as in vanilla. The new tiers cannot be dyed.
+- **Tiers.** All six tiers work like the vanilla wolf armor: while a wolf wears one, the damage it takes goes to the armor's durability instead of the wolf, except damage that also passes through vanilla wolf armor (such as drowning, starving or magic). When the armor runs out of durability, it breaks. Worn armor shows cracks on the wolf as it gets damaged, as in vanilla 1.21.1. Vanilla 1.21.11 draws the cracks under the armor, so they never show; the mod draws them over it, also on the vanilla armadillo wolf armor. The new tiers cannot be dyed.
 
   | Tier | Durability | Armor | Toughness | Knockback resistance | Repaired with |
   |---|---|---|---|---|---|
@@ -116,7 +116,7 @@ The items keep their names, so wolf armor, its enchantments and trims, and the s
 
 ## Removing the mod
 
-The world opens normally, but the new wolf armor items are gone: from inventories, containers and the wolves that wore them. Wolves keep the vanilla armadillo wolf armor. Its enchantments and its glint on the wolf stay, but the feet and head enchantments stop working and the damage it absorbs is no longer reduced. Trims on the new tiers disappear with them. Wolves keep a sword they hold, still bite harder with it and drop it when they die, but it no longer loses durability or sweeps, it is not visible, and it can no longer be taken off.
+The world opens normally, but the new wolf armor items are gone: from inventories, containers and the wolves that wore them. Wolves keep the vanilla armadillo wolf armor. Its enchantments and its glint on the wolf stay, but its cracks are hidden again (as in vanilla 1.21.11), the feet and head enchantments stop working and the damage it absorbs is no longer reduced. Trims on the new tiers disappear with them. Wolves keep a sword they hold, still bite harder with it and drop it when they die, but it no longer loses durability or sweeps, it is not visible, and it can no longer be taken off.
 
 ## Compatibility
 
@@ -130,6 +130,7 @@ The world opens normally, but the new wolf armor items are gone: from inventorie
 - **Animal Armor Trims and other trim mods.** Only the six new tiers are added to the `minecraft:trimmable_armor` item tag; the vanilla armadillo wolf armor is left alone, so mods that trim vanilla wolf armor keep handling it. The new tiers draw their trims with the wolf patterns of this mod instead of the `trims/entity/wolf_body` textures, so resource packs and mods that add those textures for vanilla wolf armor do not change the new tiers. The wolf patterns are added to the vanilla armor trims atlas, and the icon trim to the vanilla items atlas, as extra sources, without replacing the vanilla atlas definitions.
 - **Swords from other mods** work when they are in the `minecraft:swords` item tag. Their attack damage and enchantments work for the wolf; they lose durability per bite only if they do so when a player hits with them.
 - **Modded shears** take the sword and the armor off wherever the loader lets them shear armor off mobs: on NeoForge and Forge, tools that can act as shears; on Fabric, only vanilla shears, as in vanilla 1.21.11.
+- **Wolf armor cracks.** The mod replaces the vanilla crack pass of the wolf armor layer and draws the vanilla crack textures after the armor's equipment layers. Resource packs that change the crack textures still apply; another mod that also changes how wolf armor cracks are drawn may conflict.
 - **Mods that change the enchanting table or the anvil** work with wolf armor as long as they keep the vanilla checks for which enchantments an item supports.
 
 ## Building from source
