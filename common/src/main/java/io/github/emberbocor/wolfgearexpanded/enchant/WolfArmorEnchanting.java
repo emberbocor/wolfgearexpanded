@@ -6,10 +6,14 @@ import io.github.emberbocor.wolfgearexpanded.WolfGearExpanded;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.stats.Stats;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.CombatRules;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
@@ -37,12 +41,27 @@ public final class WolfArmorEnchanting {
     }
 
     /**
-     * The enchantment part of vanilla {@code LivingEntity#getDamageAfterMagicAbsorb}, applied to damage that wolf
-     * armor absorbs, which vanilla sends to the armor's durability without any reduction.
+     * Vanilla {@code LivingEntity#getDamageAfterMagicAbsorb} (Resistance, then protection enchantments), applied to
+     * damage that wolf armor absorbs, which vanilla sends to the armor's durability without any reduction. A copy,
+     * because NeoForge's version also writes to its damage container.
      */
     public static float afterProtection(LivingEntity wearer, DamageSource source, float damage) {
-        if (damage <= 0.0F || source.is(DamageTypeTags.BYPASSES_EFFECTS) || source.is(DamageTypeTags.BYPASSES_ENCHANTMENTS)
-                || !(wearer.level() instanceof ServerLevel level)) {
+        if (source.is(DamageTypeTags.BYPASSES_EFFECTS)) {
+            return damage;
+        }
+        MobEffectInstance resistance = wearer.getEffect(MobEffects.DAMAGE_RESISTANCE);
+        if (resistance != null && !source.is(DamageTypeTags.BYPASSES_RESISTANCE)) {
+            float before = damage;
+            damage = Math.max(damage * (25 - (resistance.getAmplifier() + 1) * 5) / 25.0F, 0.0F);
+            float resisted = before - damage;
+            if (resisted > 0.0F && resisted < 3.4028235E37F && source.getEntity() instanceof ServerPlayer player) {
+                player.awardStat(Stats.DAMAGE_DEALT_RESISTED, Math.round(resisted * 10.0F));
+            }
+        }
+        if (damage <= 0.0F) {
+            return 0.0F;
+        }
+        if (source.is(DamageTypeTags.BYPASSES_ENCHANTMENTS) || !(wearer.level() instanceof ServerLevel level)) {
             return damage;
         }
         float protection = EnchantmentHelper.getDamageProtection(level, wearer, source);

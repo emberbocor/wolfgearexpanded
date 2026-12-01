@@ -22,14 +22,18 @@ public abstract class WolfArmorLayerMixin {
     @Final
     private WolfModel<Wolf> model;
 
-    /** Enchanted wolf armor gets the armor glint over the whole model, as player armor does. */
+    /**
+     * Enchanted wolf armor gets the glint over the whole model. The glint draws with an equal depth test, so its
+     * render type must match the armor's depth: the armor uses entityCutoutNoCull (no view offset, main target), so
+     * entityGlintDirect, not armorEntityGlint (view offset layering, as armorCutoutNoCull of player armor).
+     */
     @Inject(method = "render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/animal/Wolf;FFFFFF)V",
             at = @At(value = "INVOKE", shift = At.Shift.AFTER,
                     target = "Lnet/minecraft/client/renderer/entity/layers/WolfArmorLayer;maybeRenderCracks(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/item/ItemStack;)V"))
     private void wolfgearexpanded$renderGlint(PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, Wolf wolf,
             float limbSwing, float limbSwingAmount, float partialTick, float ageInTicks, float netHeadYaw, float headPitch, CallbackInfo ci) {
         if (wolf.getBodyArmorItem().hasFoil()) {
-            this.model.renderToBuffer(poseStack, bufferSource.getBuffer(RenderType.armorEntityGlint()), packedLight, OverlayTexture.NO_OVERLAY);
+            this.model.renderToBuffer(poseStack, bufferSource.getBuffer(RenderType.entityGlintDirect()), packedLight, OverlayTexture.NO_OVERLAY);
         }
     }
 }

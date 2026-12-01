@@ -56,7 +56,7 @@ public abstract class WolfMixin {
     }
 
     /**
-     * Protection enchantments reduce damage before the armor absorbs it: the first getBodyArmorItem() call of
+     * Resistance and protection enchantments reduce damage before the armor absorbs it: the first getBodyArmorItem() call of
      * actuallyHurt starts the branch that sends the damage to the armor's durability, skipping vanilla's reductions.
      */
     @ModifyVariable(method = "actuallyHurt", argsOnly = true, ordinal = 0,
