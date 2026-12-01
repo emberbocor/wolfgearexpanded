@@ -10,7 +10,4 @@ import net.minecraft.client.model.geom.ModelPart;
 public interface WolfModelAccessor {
     @Accessor("head")
     ModelPart wolfgearexpanded$head();
-
-    @Accessor("realHead")
-    ModelPart wolfgearexpanded$realHead();
 }

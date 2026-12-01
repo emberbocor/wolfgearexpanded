@@ -92,12 +92,13 @@ Every wolf armor (armadillo, copper, chainmail, iron, gold, diamond and netherit
 
 | | NeoForge | Forge | Fabric |
 |---|---|---|---|
-| Minecraft | 1.21.11 | 1.21.11 | 1.21.11 |
-| Loader | NeoForge 21.11.42 or newer | Forge 61.0.1 or newer | Fabric Loader 0.17.3 or newer |
-| Other | | | Fabric API 0.139.5 or newer |
-| Jar | `wolfgearexpanded-neoforge-1.21.11-<version>.jar` | `wolfgearexpanded-forge-1.21.11-<version>.jar` | `wolfgearexpanded-fabric-1.21.11-<version>.jar` |
+| Minecraft | 26.1 to 26.1.2 | 26.1 to 26.1.2 | 26.1 to 26.1.2 |
+| Loader | NeoForge 26.1.0.1-beta or newer | Forge 62.0.0+ for 26.1, 63.0.0+ for 26.1.1, 64.0.0+ for 26.1.2 | Fabric Loader 0.18.4 or newer |
+| Java | 25 | 25 | 25 |
+| Other | | | Fabric API 0.144.0 or newer |
+| Jar | `wolfgearexpanded-neoforge-26.1-26.1.2-<version>.jar` | `wolfgearexpanded-forge-26.1-26.1.2-<version>.jar` | `wolfgearexpanded-fabric-26.1-26.1.2-<version>.jar` |
 
-On Minecraft 1.21.11, NeoForge and Forge are separate loaders that do not run each other's mods, so each has its own jar. Pick the jar that matches your loader.
+On Minecraft 26.1 to 26.1.2, NeoForge and Forge are separate loaders that do not run each other's mods, so each has its own jar. Pick the jar that matches your loader.
 
 ### Client and server
 
@@ -105,9 +106,9 @@ The mod adds new items, so it must be installed on both the server and every cli
 
 In singleplayer, install it in your own game.
 
-### Upgrading a world from Minecraft 1.21.1
+### Upgrading a world from Minecraft 1.21.11 or 1.21.1
 
-The items keep their names, so wolf armor, its enchantments and trims, and the swords wolves hold carry over when a 1.21.1 world is opened in 1.21.11 with this version of the mod. A few things differ from the 1.21.1 version, following vanilla 1.21.11:
+The items keep their names, so wolf armor, its enchantments and trims, and the swords wolves hold carry over when a 1.21.11 or 1.21.1 world is opened in 26.1 to 26.1.2 with this version of the mod. The same differences from the 1.21.1 version introduced in 1.21.11 still apply:
 
 - Netherite wolf armor has 19 armor, the value of vanilla netherite body armor in 1.21.11 (it was 11).
 - The glint of enchanted wolf armor covers the armor only; the trim and the cracks are drawn over it, as on player armor.
@@ -135,11 +136,15 @@ The world opens normally, but the new wolf armor items are gone: from inventorie
 
 ## Building from source
 
+Use JDK 25.
+
 ```
 ./gradlew build
 ```
 
 The jars are written to `neoforge/build/libs/`, `forge/build/libs/` and `fabric/build/libs/`.
+
+Development run profiles use `runs/26.1/neoforge`, `runs/26.1/forge-client`, `runs/26.1/forge-server`, `runs/26.1/fabric-client` and `runs/26.1/fabric-server`.
 
 ## License
 

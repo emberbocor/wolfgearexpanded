@@ -5,6 +5,7 @@ import com.mojang.math.Axis;
 
 import io.github.emberbocor.wolfgearexpanded.mixin.client.WolfModelAccessor;
 import net.minecraft.client.model.animal.wolf.WolfModel;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
@@ -25,13 +26,14 @@ public final class WolfHeldItemLayer extends RenderLayer<WolfRenderState, WolfMo
     public void submit(PoseStack poseStack, SubmitNodeCollector nodeCollector, int packedLight, WolfRenderState state, float yRot,
             float xRot) {
         ItemStackRenderState heldItem = ((WolfHeldItemState) state).wolfgearexpanded$heldItem();
-        if (heldItem.isEmpty()) {
+        if (state.isBaby || heldItem.isEmpty()) {
             return;
         }
         WolfModelAccessor model = (WolfModelAccessor) this.getParentModel();
+        ModelPart head = model.wolfgearexpanded$head();
         poseStack.pushPose();
-        model.wolfgearexpanded$head().translateAndRotate(poseStack);
-        model.wolfgearexpanded$realHead().translateAndRotate(poseStack);
+        head.translateAndRotate(poseStack);
+        head.getChild("real_head").translateAndRotate(poseStack);
         // Model space: -x is the wolf's right, +y down, -z forward. Turning the item 135 degrees around Z lays the
         // diagonal sword sprite along x, blade to the wolf's right; turning it 90 degrees around X then lays it flat, so
         // the edges face forward and back. The grip (about 6.4 sprite pixels from the middle, 0.2 blocks at ground

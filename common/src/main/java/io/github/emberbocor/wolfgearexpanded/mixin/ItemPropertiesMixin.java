@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.component.DataComponentInitializers;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -36,8 +36,9 @@ public abstract class ItemPropertiesMixin {
     }
 
     // The item id is only known when the item is built, after wolfArmor.
-    @Inject(method = "buildAndValidateComponents", at = @At("HEAD"))
-    private void wolfgearexpanded$addEnchantable(Component itemName, Identifier itemModel, CallbackInfoReturnable<DataComponentMap> cir) {
+    @Inject(method = "finalizeInitializer", at = @At("HEAD"))
+    private void wolfgearexpanded$addEnchantable(Component itemName, Identifier itemModel,
+            CallbackInfoReturnable<DataComponentInitializers.Initializer<Item>> cir) {
         if (this.wolfgearexpanded$enchantmentValue > 0 && this.id != null && this.id.identifier().equals(WOLFGEAREXPANDED$WOLF_ARMOR)) {
             this.enchantable(this.wolfgearexpanded$enchantmentValue);
         }

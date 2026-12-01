@@ -10,6 +10,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 /**
  * The owner's gear interactions with a tame wolf. Putting armor on is vanilla in 1.21.11 (equippable wolf armor),
@@ -26,6 +27,9 @@ public final class WolfGearInteractions {
             return null;
         }
         ItemStack stack = player.getItemInHand(hand);
+        if (stack.is(Items.GOLDEN_DANDELION)) {
+            return null;
+        }
         if (WolfSword.isSword(stack)) {
             return giveSword(wolf, player, stack);
         }
