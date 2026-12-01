@@ -12,6 +12,7 @@ Available for NeoForge, Forge and Fabric.
 - **Netherite keeps wolves safe from fire.** A wolf in netherite wolf armor takes no damage from fire or lava.
 - **Take armor off by hand.** Sneak and right-click your wolf with an empty hand to take its armor straight into your hand.
 - **Enchanted wolf armor.** Every wolf armor, armadillo included, can be enchanted at the enchanting table and the anvil with eleven armor enchantments, and they work for the wolf that wears it. Enchanted armor shines on the wolf.
+- **Armor trims.** The six new wolf armor tiers take armor trims at the smithing table, shown on the wolf with patterns made for the wolf armor.
 - **A sword in the mouth.** Give your wolf a sword: it carries it in its mouth, bites harder, and uses the sword's enchantments, including Looting and Sweeping Edge.
 
 ## How it works
@@ -63,6 +64,15 @@ Every wolf armor (armadillo, copper, chainmail, iron, gold, diamond and netherit
 - **Glint.** Enchanted wolf armor shows the enchantment glint on the wolf, on every tier and on dyed armadillo armor, over the cracks too. Armor without enchantments looks as before.
 - **Carried over.** Enchantments stay on the armor when it is taken off, put back on, upgraded to netherite or dropped by a wolf that dies.
 
+## Armor trims
+
+- **Which armor.** Copper, chainmail, iron, gold, diamond and netherite wolf armor can be trimmed. The vanilla armadillo wolf armor cannot.
+- **Smithing.** Trim wolf armor at the smithing table like player armor, with a trim template and a trim material. Templates, materials, costs and the tooltip are vanilla; templates and materials from other mods work as far as the game accepts them. The trim stays on the armor when it is taken off, put back on, upgraded to netherite or dropped by a wolf that dies.
+- **Patterns.** Every vanilla trim pattern (Sentry, Dune, Coast, Wild, Ward, Eye, Vex, Tide, Snout, Rib, Spire, Wayfinder, Shaper, Silence, Raiser, Host, Flow and Bolt) has its own wolf version, made from the chestplate, helmet, arm and boots parts of the player pattern and laid over the wolf armor's helmet, shoulders, back, sides and leg bands.
+- **Patterns from other mods.** A trim pattern without a wolf version shows a generic pattern on the wolf: lines along the edges of the armor with a small accent, in the trim material's color.
+- **Colors.** Every vanilla trim material has its vanilla color. As on player armor, a material on armor of the same kind uses its darker shade: iron on iron, gold on gold, diamond on diamond and netherite on netherite wolf armor. Copper and chainmail wolf armor have no darker shade, as in vanilla. A trim material from another mod shows on the wolf only if it provides colors for the wolf patterns; otherwise the trim is not drawn on the wolf but stays on the armor and in its tooltip.
+- **Glint and cracks.** The trim is drawn over the armor, the cracks of damaged armor over the trim, and the enchantment glint over everything.
+
 ## Sword
 
 - **Giving a sword.** Right-click your tamed adult wolf with a sword. Only the owner can do this. The wolf holds the sword in its mouth, with or without armor. A wolf that already holds a sword does not take another one; take the first one off first. Any item in the `minecraft:swords` tag counts as a sword, including swords from other mods. In creative mode, the sword stays in your hand, as with wolf armor.
@@ -96,7 +106,7 @@ In singleplayer, install it in your own game.
 
 ## Removing the mod
 
-The world opens normally, but the new wolf armor items are gone: from inventories, containers and the wolves that wore them. Wolves keep the vanilla armadillo wolf armor. Its enchantments stay on it, but the feet and head enchantments stop working, the damage it absorbs is no longer reduced, and it shows no glint on the wolf. Wolves keep a sword they hold, still bite harder with it and drop it when they die, but it no longer loses durability or sweeps, it is not visible, and it can no longer be taken off.
+The world opens normally, but the new wolf armor items are gone: from inventories, containers and the wolves that wore them. Wolves keep the vanilla armadillo wolf armor. Its enchantments stay on it, but the feet and head enchantments stop working, the damage it absorbs is no longer reduced, and it shows no glint on the wolf. Trims on the new tiers disappear with them. Wolves keep a sword they hold, still bite harder with it and drop it when they die, but it no longer loses durability or sweeps, it is not visible, and it can no longer be taken off.
 
 ## Compatibility
 
@@ -107,6 +117,7 @@ The world opens normally, but the new wolf armor items are gone: from inventorie
   - a datapack can add or remove enchantments for wolf armor by changing `wolfgearexpanded:wolf_armor`; enchantments from other mods only go on wolf armor when they are added to that tag;
   - the wolf armors are added to the item tag `minecraft:enchantable/armor` (through `wolfgearexpanded:wolf_armor`), which gives Unbreaking its armor rate; mods that treat that tag as "armor" also see wolf armor.
 - **Feet and head enchantments.** An enchantment that only works in the feet or head slot (Depth Strider, Frost Walker, Soul Speed, Respiration and others) also works from the body armor slot of any mob. In survival, only wolf armor can carry them in that slot.
+- **Animal Armor Trims and other trim mods.** Only the six new tiers are added to the `minecraft:trimmable_armor` item tag; the vanilla armadillo wolf armor is left alone, so mods that trim vanilla wolf armor keep handling it. The wolf patterns are added to the vanilla armor trims atlas as an extra source, without replacing the vanilla atlas definition.
 - **Swords from other mods** work when they are in the `minecraft:swords` item tag. Their attack damage and enchantments work for the wolf; they lose durability per bite only if they do so when a player hits with them.
 - **Modded shears** take the sword off when they are shears items; other tools that act as shears only take armor off, as before.
 - **Mods that change the enchanting table or the anvil** work with wolf armor as long as they keep the vanilla checks for which enchantments an item supports.

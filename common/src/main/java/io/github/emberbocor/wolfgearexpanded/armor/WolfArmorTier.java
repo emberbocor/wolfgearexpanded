@@ -5,13 +5,17 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
+import org.jetbrains.annotations.Nullable;
+
 import io.github.emberbocor.wolfgearexpanded.WolfGearExpanded;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ArmorMaterial;
+import net.minecraft.world.item.ArmorMaterials;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -56,6 +60,22 @@ public enum WolfArmorTier {
 
     public ResourceLocation itemId() {
         return this.itemId;
+    }
+
+    /**
+     * The vanilla player armor material whose trim palette overrides this tier uses (iron trim on iron armor is
+     * "iron_darker", and so on). Vanilla 1.21.1 has no copper armor material.
+     */
+    @Nullable
+    public Holder<ArmorMaterial> trimArmorMaterial() {
+        return switch (this) {
+            case COPPER -> null;
+            case CHAINMAIL -> ArmorMaterials.CHAIN;
+            case IRON -> ArmorMaterials.IRON;
+            case GOLD -> ArmorMaterials.GOLD;
+            case DIAMOND -> ArmorMaterials.DIAMOND;
+            case NETHERITE -> ArmorMaterials.NETHERITE;
+        };
     }
 
     /** A wolf wearing this tier ignores all fire and lava damage. */
