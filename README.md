@@ -28,7 +28,7 @@ Available for NeoForge, Forge and Fabric.
 
 - **Recipes.** Copper, chainmail, iron, gold and diamond wolf armor use the same crafting pattern as the vanilla wolf armor, with copper ingots, chains, iron ingots, gold ingots or diamonds in place of armadillo scutes. Netherite wolf armor is made at the smithing table from diamond wolf armor, a netherite upgrade smithing template and a netherite ingot; enchantments, the name and the damage carry over. Each recipe unlocks in the recipe book once you pick up its material.
 - **Repairing.** Repair the new tiers in an anvil with their material, or combine two damaged pieces of the same tier, as with player armor. Feeding armadillo scutes to a sitting wolf only repairs the vanilla armadillo wolf armor.
-- **Netherite and fire.** While a wolf wears netherite wolf armor, fire, lava, magma blocks, campfires and fireballs do not hurt it, and the armor loses no durability from them. Netherite wolf armor also survives fire and lava as a dropped item.
+- **Netherite and fire.** While a wolf wears netherite wolf armor, fire, lava, magma blocks, campfires and fireballs do not hurt it, and the armor loses no durability from them. As with Fire Resistance, a sitting wolf still stands up when fire or lava touches it. Netherite wolf armor also survives fire and lava as a dropped item.
 - **Putting armor on.** Right-click your tamed adult wolf with any wolf armor, as in vanilla. Only the owner can do this, and only while the wolf wears no armor.
 - **Taking armor off.**
   - Sneak and right-click your wolf with an empty main hand: its armor goes straight into your hand, and the wolf does not sit down or stand up.

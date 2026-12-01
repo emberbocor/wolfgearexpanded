@@ -42,8 +42,12 @@ public abstract class WolfMixin {
         return WolfArmors.isTierArmor(this.wolfgearexpanded$self().getBodyArmorItem()) ? ItemStack.EMPTY : stack;
     }
 
-    /** Like Fire Resistance, before the damage can reach the armor. */
-    @Inject(method = "hurt", at = @At("HEAD"), cancellable = true)
+    /**
+     * Like Fire Resistance: vanilla has already made the wolf stand up, and the damage is refused before
+     * it can reach the armor.
+     */
+    @Inject(method = "hurt", cancellable = true, at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/world/entity/TamableAnimal;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z"))
     private void wolfgearexpanded$hurt(DamageSource source, float amount, CallbackInfoReturnable<Boolean> cir) {
         if (source.is(DamageTypeTags.IS_FIRE) && WolfArmors.protectsFromFire(this.wolfgearexpanded$self().getBodyArmorItem())) {
             cir.setReturnValue(false);
