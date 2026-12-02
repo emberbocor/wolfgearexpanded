@@ -11,8 +11,6 @@
     "WolfMixin"
   ],
   "client": [
-    "client.EquipmentLayerRendererAccessor",
-    "client.TrimSpriteKeyMixin",
     "client.WolfArmorLayerMixin",
     "client.WolfModelAccessor",
     "client.WolfRenderStateMixin",

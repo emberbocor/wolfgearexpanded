@@ -5,5 +5,13 @@
         "texture": "wolfgearexpanded:netherite_wolf_armor"
       }
     ]
-  }
+  },
+  "trim_overrides": [
+    {
+      "when": {
+        "material": "minecraft:netherite"
+      },
+      "palette": "minecraft:trim/netherite_darker"
+    }
+  ]
 }

@@ -5,5 +5,13 @@
         "texture": "wolfgearexpanded:iron_wolf_armor"
       }
     ]
-  }
+  },
+  "trim_overrides": [
+    {
+      "when": {
+        "material": "minecraft:iron"
+      },
+      "palette": "minecraft:trim/iron_darker"
+    }
+  ]
 }

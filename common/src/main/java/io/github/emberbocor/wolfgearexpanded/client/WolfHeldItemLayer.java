@@ -41,8 +41,8 @@ public final class WolfHeldItemLayer extends RenderLayer<WolfRenderState, WolfMo
         // is y 2..3) at (1, 2, -3) pixels; the extra (0.088, 0, 0.088) undoes the ground display offset (0, 2/16) after
         // both turns.
         poseStack.translate(-0.049F, 0.125F, -0.0995F);
-        poseStack.mulPose(Axis.XP.rotationDegrees(90.0F));
-        poseStack.mulPose(Axis.ZP.rotationDegrees(135.0F));
+        poseStack.rotateDegrees(Axis.XP, 90.0F);
+        poseStack.rotateDegrees(Axis.ZP, 135.0F);
         heldItem.submit(poseStack, nodeCollector, packedLight, OverlayTexture.NO_OVERLAY, state.outlineColor);
         poseStack.popPose();
     }
