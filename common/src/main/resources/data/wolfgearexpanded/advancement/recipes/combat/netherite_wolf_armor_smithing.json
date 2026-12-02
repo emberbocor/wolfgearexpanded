@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "wolfgearexpanded:netherite_wolf_armor_smithing"
+        "recipes": "wolfgearexpanded:netherite_wolf_armor_smithing"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
